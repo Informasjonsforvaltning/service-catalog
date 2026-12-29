@@ -1,0 +1,1 @@
+ALTER TABLE services ADD COLUMN last_modified TIMESTAMP WITH TIME ZONE;
