@@ -48,6 +48,7 @@ class CV {
         val currency: Property = ResourceFactory.createProperty("${URI}currency")
         val hasCost: Property = ResourceFactory.createProperty("${URI}hasCost")
         val hasValue: Property = ResourceFactory.createProperty("${URI}hasValue")
+        val isDefinedBy: Property = ResourceFactory.createProperty("${URI}isDefinedBy")
 
         val Output: Resource = ResourceFactory.createResource("${URI}Output")
         val ContactPoint: Resource = ResourceFactory.createResource("${URI}ContactPoint")

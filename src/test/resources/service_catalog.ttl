@@ -36,7 +36,8 @@
                                   ] ,
                                   [ a                cv:Cost;
                                     dct:description  "med doc"@nb;
-                                    foaf:page        <https://gebyr-doc.no>
+                                    foaf:page        <https://gebyr-doc.no>;
+                                    cv:isDefinedBy   <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827>
                                   ] .
 
 <http://localhost:5050/rdf/catalogs/910244132/public-services/0/evidence/342549912>
@@ -97,7 +98,8 @@
                            cv:hasValue      "125.57"^^xsd:double;
                            cv:currency      <http://publications.europa.eu/resource/authority/currency/EUR>;
                            dct:description  "with doc"@en , "med doc"@nb;
-                           foaf:page        <https://gebyr-doc.no>
+                           foaf:page        <https://gebyr-doc.no>;
+                           cv:isDefinedBy   <https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827>
                          ] .
 
 <http://localhost:5050/rdf/catalogs/910244132/services/00/evidence/342549912>

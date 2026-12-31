@@ -63,6 +63,7 @@ val SERVICE_0 = ServiceDTO(
             description = LocalizedStrings(nb = "med doc", nn = null, en = "with doc"),
             documentation = listOf("https://gebyr-doc.no"),
             currency = "http://publications.europa.eu/resource/authority/currency/EUR",
+            isDefinedBy = listOf("https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827"),
         ),
     ),
 )
@@ -143,6 +144,7 @@ val PUBLIC_SERVICE_0 =
             Cost(
                 description = LocalizedStrings(nb = "med doc", nn = null, en = null),
                 documentation = listOf("https://gebyr-doc.no"),
+                isDefinedBy = listOf("https://organization-catalog.fellesdatakatalog.digdir.no/organizations/991825827"),
             ),
         ),
     )
