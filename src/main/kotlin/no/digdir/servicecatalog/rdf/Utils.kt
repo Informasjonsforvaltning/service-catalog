@@ -86,6 +86,7 @@ fun Resource.addCosts(costs: Collection<Cost>?): Resource {
             .addProperty(RDF.type, CV.Cost)
             .addLocalizedStringsAsProperty(DCTerms.description, cost.description)
             .addStringsAsResources(FOAF.page, cost.documentation)
+            .addStringsAsResources(CV.isDefinedBy, cost.isDefinedBy)
 
         cost.value?.let {
             costResource.addLiteral(CV.hasValue, model.createTypedLiteral(it))
