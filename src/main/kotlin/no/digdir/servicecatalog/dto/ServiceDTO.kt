@@ -7,6 +7,7 @@ import no.digdir.servicecatalog.domain.Cost
 import no.digdir.servicecatalog.domain.Evidence
 import no.digdir.servicecatalog.domain.LocalizedStrings
 import no.digdir.servicecatalog.domain.Output
+import java.time.Instant
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -25,4 +26,5 @@ data class ServiceDTO(
     val losTheme: Set<String>?,
     val evidence: List<Evidence>?,
     val costs: List<Cost>? = null,
+    val lastModified: Instant? = null,
 )

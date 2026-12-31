@@ -25,6 +25,7 @@ import org.springframework.boot.testcontainers.context.ImportTestcontainers
 import org.springframework.http.HttpMethod
 import org.springframework.http.HttpStatus
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @SpringBootTest(
@@ -34,7 +35,7 @@ import kotlin.test.assertEquals
 @ImportTestcontainers(ApiTestContext::class)
 @Tag("integration")
 class PublicServices : ApiTestContext() {
-    private val mapper = jacksonObjectMapper()
+    private val mapper = jacksonObjectMapper().findAndRegisterModules()
 
     @Nested
     internal inner class GetPublicServices {
@@ -171,7 +172,9 @@ class PublicServices : ApiTestContext() {
             val result: PublicServiceDTO = mapper.readValue(response["body"] as String)
             val expected = PUBLIC_SERVICE_1.copy(title = PUBLIC_SERVICE_1.title!!.copy(nb = "oppdater tittel"))
 
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -194,7 +197,9 @@ class PublicServices : ApiTestContext() {
             val result: PublicServiceDTO = mapper.readValue(response["body"] as String)
             val expected = PUBLIC_SERVICE_1.copy(title = PUBLIC_SERVICE_1.title!!.copy(nb = null))
 
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -219,7 +224,9 @@ class PublicServices : ApiTestContext() {
             val expected = PUBLIC_SERVICE_2
                 .copy(description = LocalizedStrings(nb = "added nb description", null, null))
 
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -244,7 +251,9 @@ class PublicServices : ApiTestContext() {
             val expected = PUBLIC_SERVICE_1
                 .copy(title = PUBLIC_SERVICE_1.title!!.copy(null, nn = "NB Tittel 1"))
 
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -269,7 +278,9 @@ class PublicServices : ApiTestContext() {
             val expected = PUBLIC_SERVICE_1
                 .copy(title = PUBLIC_SERVICE_1.title!!.copy(nb = "NB Tittel 1", nn = "NB Tittel 1"))
 
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -411,6 +422,10 @@ class PublicServices : ApiTestContext() {
             val allPublicServicesBefore: List<PublicServiceDTO> = mapper.readValue(before["body"] as String)
             val allPublicServicesAfter: List<PublicServiceDTO> = mapper.readValue(after["body"] as String)
             assertEquals(allPublicServicesBefore.size + 1, allPublicServicesAfter.size)
+
+            val beforeIds = allPublicServicesBefore.map { it.id }
+            val created = allPublicServicesAfter.single { it.id !in beforeIds }
+            assertNotNull(created.lastModified)
         }
 
         @Test
@@ -517,7 +532,8 @@ class PublicServices : ApiTestContext() {
 
             val result: PublicServiceDTO = mapper.readValue(response["body"] as String)
             val expected = PUBLIC_SERVICE_1.copy(published = true)
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test
@@ -621,7 +637,8 @@ class PublicServices : ApiTestContext() {
 
             val result: PublicServiceDTO = mapper.readValue(response["body"] as String)
             val expected = PUBLIC_SERVICE_0.copy(published = false)
-            Assertions.assertEquals(expected, result)
+            Assertions.assertNotNull(result.lastModified)
+            Assertions.assertEquals(expected, result.copy(lastModified = null))
         }
 
         @Test

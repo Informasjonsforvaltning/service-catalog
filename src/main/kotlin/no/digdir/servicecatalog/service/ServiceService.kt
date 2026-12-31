@@ -14,6 +14,7 @@ import no.digdir.servicecatalog.repository.ServiceRepository
 import org.slf4j.LoggerFactory
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
+import java.time.Instant
 import java.util.*
 
 @Service
@@ -38,6 +39,7 @@ class ServiceService(private val serviceRepository: ServiceRepository, private v
             losTheme = values.losTheme,
             evidence = values.evidence,
             costs = values.costs,
+            lastModified = lastModified,
         )
     } else {
         null
@@ -65,6 +67,7 @@ class ServiceService(private val serviceRepository: ServiceRepository, private v
                         published = dbo.published,
                         serviceType = dbo.serviceType,
                         data = patchedData,
+                        lastModified = Instant.now(),
                     ),
                 )
             }
@@ -93,6 +96,7 @@ class ServiceService(private val serviceRepository: ServiceRepository, private v
                 published = false,
                 serviceType = ServiceType.SERVICE.name,
                 data = mapper.convertValue<Map<String, Any?>>(values),
+                lastModified = Instant.now(),
             ),
         ).toDTO()!!
     } catch (ex: Exception) {
@@ -111,6 +115,7 @@ class ServiceService(private val serviceRepository: ServiceRepository, private v
                         published = true,
                         serviceType = dbo.serviceType,
                         data = dbo.data,
+                        lastModified = Instant.now(),
                     ),
                 )
             }
@@ -134,6 +139,7 @@ class ServiceService(private val serviceRepository: ServiceRepository, private v
                         published = false,
                         serviceType = dbo.serviceType,
                         data = dbo.data,
+                        lastModified = Instant.now(),
                     ),
                 )
             }

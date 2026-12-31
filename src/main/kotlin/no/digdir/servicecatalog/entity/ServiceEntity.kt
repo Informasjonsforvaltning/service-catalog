@@ -6,6 +6,7 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
+import java.time.Instant
 
 @Entity
 @Table(name = "services")
@@ -22,4 +23,6 @@ class ServiceEntity(
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "data", columnDefinition = "jsonb")
     val data: Map<String, Any?>? = null,
+    @Column(name = "last_modified")
+    val lastModified: Instant? = null,
 )
